@@ -1,0 +1,55 @@
+{
+  "nodos": [
+    {
+      "id": "origen",
+      "tipo": "entrada",
+      "etiqueta": "Recogidas del día",
+      "x": 40,
+      "y": 140,
+      "config": {
+        "datos": "[{\"id\":1,\"ciudad\":\"Valencia\",\"kg\":150,\"tipo\":\"papel\"},{\"id\":2,\"ciudad\":\"Aldaia\",\"kg\":80,\"tipo\":\"vidrio\"},{\"id\":3,\"ciudad\":\"Valencia\",\"kg\":220,\"tipo\":\"papel\"},{\"id\":4,\"ciudad\":\"Torrent\",\"kg\":45,\"tipo\":\"plastico\"},{\"id\":5,\"ciudad\":\"Valencia\",\"kg\":310,\"tipo\":\"peligroso\"}]"
+      }
+    },
+    {
+      "id": "grandes",
+      "tipo": "filtro",
+      "etiqueta": "Solo cargas grandes",
+      "x": 280,
+      "y": 60,
+      "config": { "condicion": "kg > 100" }
+    },
+    {
+      "id": "marcar",
+      "tipo": "transformar",
+      "etiqueta": "Marcar prioritaria",
+      "x": 520,
+      "y": 60,
+      "config": { "campo": "prioridad", "valor": "alta" }
+    },
+    {
+      "id": "peligrosos",
+      "tipo": "filtro",
+      "etiqueta": "Residuo peligroso",
+      "x": 280,
+      "y": 230,
+      "config": { "condicion": "tipo = peligroso" }
+    },
+    {
+      "id": "aviso",
+      "tipo": "transformar",
+      "etiqueta": "Requiere autorización",
+      "x": 520,
+      "y": 230,
+      "config": { "campo": "autorizacion", "valor": "requerida" }
+    },
+    { "id": "final", "tipo": "salida", "etiqueta": "Al ERP", "x": 760, "y": 140, "config": {} }
+  ],
+  "aristas": [
+    { "id": "a1", "desde": "origen", "hasta": "grandes" },
+    { "id": "a2", "desde": "grandes", "hasta": "marcar" },
+    { "id": "a3", "desde": "origen", "hasta": "peligrosos" },
+    { "id": "a4", "desde": "peligrosos", "hasta": "aviso" },
+    { "id": "a5", "desde": "marcar", "hasta": "final" },
+    { "id": "a6", "desde": "aviso", "hasta": "final" }
+  ]
+}
